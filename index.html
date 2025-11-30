@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      MurtalTaxi – Ihre Nr. 1 im Murtal | 24h Taxi & Flughafentransfer
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MurtalTaxi – Ihr 24h Taxi & Flughafentransfer in Zeltweg, Judenburg, Knittelfeld & Umgebung. Taxi, Krankenfahrten, Shuttles & Events. Jetzt Taxi bestellen: +43 660 1018101."
+    />
+    <style>
+      /* =========
+       Design-Variablen
+       ========= */
+      :root {
+        --clr-bg: #0b1720;
+        --clr-bg-soft: #111e2a;
+        --clr-primary: #00c977;
+        --clr-primary-soft: #0b4631;
+        --clr-accent: #ffc857;
+        --clr-text: #f5f7fa;
+        --clr-text-soft: #a8b3c3;
+        --clr-border: #243446;
+        --clr-danger: #ff6b6b;
+
+        --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 999px;
+
+        --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
+
+        --container-max: 1120px;
+        --section-y: clamp(3rem, 6vw, 4.5rem);
+
+        --transition-fast: 180ms ease-out;
+      }
+
+      /* =========
+       Global
+       ========= */
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-main);
+        color: var(--clr-text);
+        background: radial-gradient(circle at top, #182a3a 0, #050910 60%);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+      }
+
+      section {
+        padding-block: var(--section-y);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0 0 0.4em;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0 0 0.7em;
+        color: var(--clr-text-soft);
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.8rem;
+        color: var(--clr-accent);
+        margin-bottom: 0.6rem;
+      }
+
+      /* =========
+       Header / Navigation
+       ========= */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to bottom,
+          rgba(5, 12, 20, 0.96),
+          rgba(5, 12, 20, 0.9)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        background: radial-gradient(
+          circle at 20% 0%,
+          #00f59f,
+          #00b770 50%,
+          #00885b 90%
+        );
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(0, 180, 120, 0.6);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      .brand-text-main {
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      .brand-text-sub {
+        font-size: 0.75rem;
+        color: var(--clr-text-soft);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.92rem;
+      }
+
+      .nav-links a {
+        position: relative;
+        padding-block: 0.2rem;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.2rem;
+        width: 0;
+        height: 2px;
+        border-radius: 99px;
+        background: linear-gradient(
+          90deg,
+          var(--clr-primary),
+          var(--clr-accent)
+        );
+        transition: width var(--transition-fast);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-phone {
+        font-size: 0.9rem;
+        text-align: right;
+      }
+
+      .nav-phone span {
+        display: block;
+        color: var(--clr-text-soft);
+        font-size: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        border-radius: var(--radius-sm);
+        padding: 0.55rem 1.2rem;
+        font-size: 0.9rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), background var(--transition-fast),
+          border-color var(--transition-fast), color var(--transition-fast);
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--clr-primary), #00f59f);
+        color: #02120c;
+        box-shadow: 0 10px 30px rgba(0, 200, 120, 0.5);
+        font-weight: 600;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 40px rgba(0, 200, 120, 0.7);
+      }
+
+      .btn-outline {
+        border-color: rgba(255, 255, 255, 0.16);
+        background: transparent;
+        color: var(--clr-text-soft);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--clr-primary);
+        color: var(--clr-primary);
+        background: rgba(0, 200, 120, 0.08);
+      }
+
+      .btn-icon {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+
+      /* Mobile Nav Toggle */
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-toggle-label {
+        display: none;
+        cursor: pointer;
+        padding: 0.2rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .nav-toggle-label span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 999px;
+        background: #f5f7fa;
+        position: relative;
+      }
+
+      .nav-toggle-label span::before,
+      .nav-toggle-label span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 20px;
+        height: 2px;
+        border-radius: 999px;
+        background: #f5f7fa;
+        transition: transform var(--transition-fast),
+          opacity var(--transition-fast), top var(--transition-fast),
+          bottom var(--transition-fast);
+      }
+
+      .nav-toggle-label span::before {
+        top: -6px;
+      }
+
+      .nav-toggle-label span::after {
+        bottom: -6px;
+      }
+
+      .nav-toggle:checked + .nav-toggle-label span {
+        background: transparent;
+      }
+
+      .nav-toggle:checked + .nav-toggle-label span::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      .nav-toggle:checked + .nav-toggle-label span::after {
+        bottom: 0;
+        transform: rotate(-45deg);
+      }
+
+      .nav-mobile {
+        display: none;
+      }
+
+      /* =========
+       Hero
+       ========= */
+      .hero {
+        padding-top: 2.5rem;
+        padding-bottom: var(--section-y);
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 3.2vw, 2.6rem);
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        max-width: 34rem;
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1rem 0 1.4rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.8rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: radial-gradient(
+          circle at top left,
+          rgba(0, 200, 120, 0.16),
+          rgba(11, 23, 42, 0.7)
+        );
+        color: var(--clr-text-soft);
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--clr-primary);
+        box-shadow: 0 0 0 6px rgba(0, 200, 120, 0.3);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero-phone-note {
+        font-size: 0.85rem;
+        color: var(--clr-text-soft);
+      }
+
+      .hero-phone-note strong {
+        color: var(--clr-text);
+        font-weight: 600;
+      }
+
+      .hero-side {
+        position: relative;
+      }
+
+      .hero-card {
+        background: radial-gradient(circle at top, #153347, #091018);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 1.5rem 1.2rem;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(
+            circle at 0% 0%,
+            rgba(0, 247, 157, 0.17),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 120% 0%,
+            rgba(0, 203, 255, 0.15),
+            transparent 50%
+          );
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .hero-card-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-tag {
+        padding: 0.18rem 0.7rem;
+        font-size: 0.78rem;
+        border-radius: var(--radius-sm);
+        background: rgba(7, 244, 151, 0.07);
+        border: 1px solid rgba(0, 247, 157, 0.3);
+        color: var(--clr-primary);
+      }
+
+      .hero-status {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        color: var(--clr-text-soft);
+      }
+
+      .hero-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #2cff88;
+        box-shadow: 0 0 0 6px rgba(41, 251, 143, 0.5);
+      }
+
+      .hero-metric-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-metric {
+        flex: 1;
+        padding: 0.75rem 0.9rem;
+        border-radius: 14px;
+        background: rgba(2, 11, 22, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        font-size: 0.8rem;
+      }
+
+      .hero-metric-label {
+        color: var(--clr-text-soft);
+        margin-bottom: 0.25rem;
+      }
+
+      .hero-metric-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .hero-mini-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .hero-mini-note {
+        font-size: 0.78rem;
+        color: var(--clr-text-soft);
+      }
+
+      .hero-mini-avatars {
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-avatar {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #0b1720;
+        background: linear-gradient(135deg, #ffc857, #ff7a5a);
+        margin-left: -8px;
+      }
+
+      .hero-avatar:first-child {
+        margin-left: 0;
+      }
+
+      /* =========
+       Services
+       ========= */
+      .section-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .section-header p {
+        max-width: 34rem;
+        margin-inline: auto;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.4rem;
+      }
+
+      .service-card {
+        background: radial-gradient(circle at top, #141f2c, #060d16);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--clr-border);
+        padding: 1.2rem 1.1rem;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(
+          circle at 0% 0%,
+          rgba(0, 200, 120, 0.13),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity var(--transition-fast);
+        pointer-events: none;
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(0, 200, 120, 0.12);
+        border: 1px solid rgba(0, 200, 120, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .service-title {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .service-meta {
+        font-size: 0.78rem;
+        color: var(--clr-text-soft);
+        margin-top: 0.4rem;
+      }
+
+      /* =========
+       Why / USP
+       ========= */
+      .why-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .feature-item {
+        display: flex;
+        gap: 0.7rem;
+        align-items: flex-start;
+      }
+
+      .feature-bullet {
+        margin-top: 0.25rem;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(0, 200, 120, 0.1);
+        border: 1px solid rgba(0, 200, 120, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: var(--clr-primary);
+      }
+
+      .why-aside {
+        background: linear-gradient(145deg, #121f2b, #0a111b);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--clr-border);
+        padding: 1.4rem 1.3rem;
+        box-shadow: var(--shadow-soft);
+        font-size: 0.9rem;
+      }
+
+      .why-aside-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.2rem;
+        margin-top: 1rem;
+        font-size: 0.82rem;
+        color: var(--clr-text-soft);
+      }
+
+      .why-aside-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(0, 200, 120, 0.08);
+        border: 1px solid rgba(0, 200, 120, 0.5);
+        font-size: 0.78rem;
+        color: var(--clr-primary);
+      }
+
+      /* =========
+       About
+       ========= */
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .about-photo {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: radial-gradient(
+            circle at top left,
+            rgba(0, 200, 120, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(255, 200, 90, 0.18),
+            transparent 60%
+          ),
+          url("https://via.placeholder.com/640x420.png?text=MurtalTaxi+Flotte")
+            center/cover no-repeat;
+        min-height: 260px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-tag {
+        position: absolute;
+        left: 1.2rem;
+        bottom: 1.2rem;
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(5, 10, 18, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--clr-text-soft);
+      }
+
+      .about-tag-badge {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffc857, #ff7a5a);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #1d1206;
+      }
+
+      .about-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+        margin-top: 1.5rem;
+      }
+
+      .fact {
+        font-size: 0.82rem;
+        color: var(--clr-text-soft);
+      }
+
+      .fact strong {
+        display: block;
+        font-size: 1.02rem;
+        color: var(--clr-text);
+      }
+
+      /* =========
+       Testimonials
+       ========= */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.3rem;
+      }
+
+      .testimonial-card {
+        background: linear-gradient(145deg, #0a131f, #0d1826);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--clr-border);
+        padding: 1.1rem 1.1rem 1.2rem;
+        font-size: 0.9rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonial-card::before {
+        content: "“";
+        position: absolute;
+        font-size: 4rem;
+        opacity: 0.07;
+        top: -0.6rem;
+        right: 0.6rem;
+      }
+
+      .testimonial-name {
+        font-weight: 600;
+        margin-top: 0.5rem;
+        font-size: 0.88rem;
+      }
+
+      .testimonial-meta {
+        font-size: 0.78rem;
+        color: var(--clr-text-soft);
+      }
+
+      /* =========
+       Kontakt / Footer
+       ========= */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: flex-start;
+      }
+
+      .contact-box {
+        background: linear-gradient(145deg, #101b28, #09131f);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--clr-border);
+        padding: 1.4rem 1.3rem 1.5rem;
+        box-shadow: var(--shadow-soft);
+        font-size: 0.9rem;
+      }
+
+      .contact-row {
+        margin-bottom: 0.9rem;
+      }
+
+      .contact-row label {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--clr-text-soft);
+        margin-bottom: 0.2rem;
+      }
+
+      .contact-row strong {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .contact-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.8rem;
+        font-size: 0.78rem;
+      }
+
+      .contact-pill {
+        padding: 0.2rem 0.7rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(8, 18, 32, 0.9);
+      }
+
+      form {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .form-field label {
+        display: block;
+        font-size: 0.78rem;
+        margin-bottom: 0.2rem;
+        color: var(--clr-text-soft);
+      }
+
+      .form-field input,
+      .form-field textarea {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(5, 12, 22, 0.9);
+        color: var(--clr-text);
+        font-family: inherit;
+        font-size: 0.88rem;
+      }
+
+      .form-field textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+
+      .form-field input::placeholder,
+      .form-field textarea::placeholder {
+        color: rgba(168, 179, 195, 0.7);
+      }
+
+      .form-note {
+        font-size: 0.75rem;
+        color: var(--clr-text-soft);
+      }
+
+      .site-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding-block: 1.5rem 2rem;
+        font-size: 0.78rem;
+        color: var(--clr-text-soft);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      .footer-social a {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .footer-social a:hover {
+        border-color: var(--clr-accent);
+        background: rgba(255, 200, 87, 0.12);
+      }
+
+      /* =========
+       Responsive
+       ========= */
+      @media (max-width: 960px) {
+        .hero-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-side {
+          order: -1;
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .why-grid,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .about-facts {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .testimonials-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-inner {
+          align-items: center;
+        }
+
+        .nav-links,
+        .nav-phone,
+        .btn-header-call {
+          display: none;
+        }
+
+        .nav-toggle-label {
+          display: inline-flex;
+        }
+
+        .nav-mobile {
+          display: none;
+          padding-block: 0.4rem 0.8rem;
+        }
+
+        .nav-mobile-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 0.8rem;
+          font-size: 0.9rem;
+        }
+
+        .nav-mobile-links {
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+
+        .nav-mobile-call {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding: 0.7rem 0.85rem;
+          border-radius: 12px;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          background: rgba(6, 15, 26, 0.95);
+          font-size: 0.85rem;
+        }
+
+        .nav-toggle:checked ~ .nav-mobile {
+          display: block;
+        }
+
+        .hero {
+          padding-top: 1.6rem;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .services-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .about-facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .testimonials-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .about-facts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="#top" class="brand">
+            <div class="brand-mark">MT</div>
+            <div>
+              <div class="brand-text-main">MurtalTaxi</div>
+              <div class="brand-text-sub">Taxi & Flughafentransfer</div>
+            </div>
+          </a>
+
+          <nav class="nav-links" aria-label="Hauptnavigation">
+            <a href="#services">Leistungen</a>
+            <a href="#why">Warum wir</a>
+            <a href="#about">Über uns</a>
+            <a href="#testimonials">Stimmen</a>
+            <a href="#contact">Kontakt</a>
+          </nav>
+
+          <div class="nav-phone">
+            <span>24 Stunden erreichbar</span>
+            <a href="tel:+436601018101"><strong>+43 660 1018101</strong></a>
+          </div>
+
+          <a href="tel:+436601018101" class="btn btn-primary btn-header-call">
+            <span class="btn-icon">✆</span>
+            <span>Jetzt Taxi bestellen</span>
+          </a>
+
+          <!-- Mobile Nav Toggle -->
+          <input
+            type="checkbox"
+            id="nav-toggle"
+            class="nav-toggle"
+            aria-hidden="true"
+          />
+          <label
+            for="nav-toggle"
+            class="nav-toggle-label"
+            aria-label="Menü öffnen/schließen"
+          >
+            <span></span>
+          </label>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile">
+          <div class="nav-mobile-inner">
+            <div class="nav-mobile-call">
+              <div>
+                <div style="font-weight: 600">Jetzt Taxi bestellen</div>
+                <div style="font-size: 0.78rem; color: var(--clr-text-soft)">
+                  24/7 im gesamten Murtal
+                </div>
+              </div>
+              <a
+                href="tel:+436601018101"
+                class="btn btn-primary"
+                style="padding-inline: 0.9rem; font-size: 0.85rem"
+              >
+                ✆ Anrufen
+              </a>
+            </div>
+            <div class="nav-mobile-links">
+              <a href="#services">Leistungen</a>
+              <a href="#why">Warum wir</a>
+              <a href="#about">Über uns</a>
+              <a href="#testimonials">Kundenstimmen</a>
+              <a href="#contact">Kontakt & Anfrage</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div>
+            <div class="eyebrow">Ihre Nr. 1 im Murtal</div>
+            <h1 class="hero-title">
+              24h Taxi & Flughafentransfer<br />für Zeltweg, Judenburg &
+              Knittelfeld
+            </h1>
+            <p class="hero-subtitle">
+              Wir bringen Sie sicher, pünktlich und komfortabel ans Ziel – vom
+              Kurzstrecken-Taxi über Krankenfahrten bis zum Flughafentransfer.
+              Ein Anruf genügt.
+            </p>
+
+            <div class="hero-badges">
+              <div class="badge">
+                <span class="badge-dot"></span>
+                <span>Seit 2012 im Einsatz</span>
+              </div>
+              <div class="badge">
+                🚕 <span>Größte Taxi-Flotte in der Region</span>
+              </div>
+              <div class="badge">💳 <span>Bar & Karte</span></div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="tel:+436601018101" class="btn btn-primary">
+                <span class="btn-icon">✆</span>
+                <span>Jetzt Taxi bestellen</span>
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <span>Fahrt vorbestellen</span>
+              </a>
+            </div>
+
+            <div class="hero-phone-note">
+              <strong>24 Stunden erreichbar:</strong>
+              <a href="tel:+436601018101">+43 660 1018101</a><br />
+              Zeltweg · Judenburg · Knittelfeld · Spielberg & Umgebung
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <article
+              class="hero-card"
+              aria-label="Leistungsübersicht im Überblick"
+            >
+              <div class="hero-card-inner">
+                <header class="hero-card-header">
+                  <div>
+                    <div class="hero-tag">Live aus dem Murtal</div>
+                    <h3 style="font-size: 0.98rem; margin: 0.4rem 0 0">
+                      Ihr persönliches Taxi-Cockpit
+                    </h3>
+                  </div>
+                  <div class="hero-status">
+                    <span class="hero-status-dot"></span>
+                    <span>Dispatcher online</span>
+                  </div>
+                </header>
+
+                <div class="hero-metric-row">
+                  <div class="hero-metric">
+                    <div class="hero-metric-label">Verfügbarkeit</div>
+                    <div class="hero-metric-value">24/7</div>
+                    <div
+                      style="font-size: 0.72rem; color: var(--clr-text-soft)"
+                    >
+                      Auch nachts & an Feiertagen
+                    </div>
+                  </div>
+                  <div class="hero-metric">
+                    <div class="hero-metric-label">Servicebereiche</div>
+                    <div class="hero-metric-value">4+</div>
+                    <div
+                      style="font-size: 0.72rem; color: var(--clr-text-soft)"
+                    >
+                      Taxi, Airport, Krankenfahrten, Shuttle
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-mini-row">
+                  <div class="hero-mini-note">
+                    <strong>Über 10&nbsp;Jahre Erfahrung</strong><br />
+                    Tausende sichere Fahrten im ganzen Murtal.
+                  </div>
+                  <div class="hero-mini-avatars" aria-hidden="true">
+                    <div class="hero-avatar"></div>
+                    <div class="hero-avatar"></div>
+                    <div class="hero-avatar"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leistungen -->
+      <section id="services">
+        <div class="container">
+          <header class="section-header">
+            <div class="eyebrow">Leistungen</div>
+            <h2>Was MurtalTaxi für Sie übernimmt</h2>
+            <p>
+              Egal ob kurzer Weg im Ort, Flughafentransfer oder regelmäßige
+              Therapie-Fahrt – wir haben das passende Fahrzeug und die passende
+              Lösung für Sie.
+            </p>
+          </header>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">🚕</div>
+              <h3 class="service-title">Stadt- & Regionstaxi</h3>
+              <p>
+                Schnell und flexibel im gesamten Murtal unterwegs – von Zeltweg
+                über Judenburg bis Knittelfeld und Spielberg.
+              </p>
+              <div class="service-meta">
+                • Kurzstrecken &amp; Tagesfahrten<br />
+                • 24 Stunden, 7 Tage die Woche
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">✈️</div>
+              <h3 class="service-title">Flughafentransfer</h3>
+              <p>
+                Bequeme Transfers zu den Flughäfen Wien, Graz, Salzburg und
+                darüber hinaus – pünktlich, mit Hilfe beim Gepäck.
+              </p>
+              <div class="service-meta">
+                • Fixpreise auf Anfrage<br />
+                • Ideal für Geschäfts- &amp; Urlaubsreisen
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">⚕️</div>
+              <h3 class="service-title">Kranken-&amp; Therapiefahrten</h3>
+              <p>
+                Zuverlässige Fahrten zu Arztterminen, Therapien oder ins
+                Krankenhaus – gerne warten wir vor Ort oder holen Sie wieder ab.
+              </p>
+              <div class="service-meta">
+                • Hilfe beim Ein- & Aussteigen<br />
+                • Diskret, sicher &amp; pünktlich
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">🎟️</div>
+              <h3 class="service-title">Shuttle &amp; Events</h3>
+              <p>
+                Shuttle-Service für Veranstaltungen, Red Bull Ring-Events,
+                Firmenfeiern oder Hochzeiten – auf Wunsch mit
+                Großraumfahrzeugen.
+              </p>
+              <div class="service-meta">
+                • Planung &amp; Koordination inkl.<br />
+                • Ideal für Gruppen &amp; Firmenkunden
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warum wir -->
+      <section id="why">
+        <div class="container why-grid">
+          <div>
+            <div class="eyebrow">Warum MurtalTaxi</div>
+            <h2>Mehr als nur ein Taxi im Murtal</h2>
+            <p>
+              Als größter Taxi-Anbieter der Region verbinden wir echte
+              steirische Bodenständigkeit mit moderner Organisation. Sie
+              profitieren von unserer Größe, Erfahrung und Flexibilität.
+            </p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <div class="feature-bullet">✓</div>
+                <div>
+                  <strong>Immer ein Taxi verfügbar</strong><br />
+                  Dank großer Flotte halten wir Wartezeiten so kurz wie möglich
+                  – auch bei Schlechtwetter oder Großveranstaltungen.
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-bullet">✓</div>
+                <div>
+                  <strong>Moderne & gepflegte Fahrzeuge</strong><br />
+                  Komfortable Limousinen, Vans und Hybrid-Fahrzeuge – regelmäßig
+                  gewartet und sauber, damit Sie entspannt ankommen.
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-bullet">✓</div>
+                <div>
+                  <strong>Erfahrene, ortskundige Fahrer</strong><br />
+                  Unsere Fahrer kennen das Murtal und die Umgebung im Detail und
+                  bringen Sie auf dem besten Weg ans Ziel.
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-bullet">✓</div>
+                <div>
+                  <strong>Flexible Zahlungsarten</strong><br />
+                  Zahlen Sie bar oder bequem mit Bankomat- bzw. Kreditkarte –
+                  ideal auch für Geschäftsreisende.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="why-aside">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem">
+              Auf einen Blick
+            </h3>
+            <p>
+              Seit 2012 befördert MurtalTaxi tausende Fahrgäste pro Jahr – vom
+              schnellen Einkaufstaxi bis zum voll organisierten Event-Shuttle.
+            </p>
+            <div class="why-aside-row">
+              <div>
+                <div style="font-size: 0.78rem; color: var(--clr-text-soft)">
+                  Erfahrung
+                </div>
+                <div style="font-size: 1.1rem; font-weight: 600">10+ Jahre</div>
+              </div>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--clr-text-soft)">
+                  Fahrgäste / Jahr*
+                </div>
+                <div style="font-size: 1.1rem; font-weight: 600">Tausende</div>
+              </div>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--clr-text-soft)">
+                  Servicezeiten
+                </div>
+                <div style="font-size: 1.1rem; font-weight: 600">24/7</div>
+              </div>
+            </div>
+            <p
+              style="
+                margin-top: 0.9rem;
+                font-size: 0.75rem;
+                color: var(--clr-text-soft);
+              "
+            >
+              *Schätzung basierend auf durchschnittlicher Auslastung – Tendenz
+              steigend.
+            </p>
+            <div
+              style="
+                margin-top: 0.9rem;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <span class="why-aside-pill">Taxi & Kurzstrecken</span>
+              <span class="why-aside-pill">Flughäfen Wien & Graz</span>
+              <span class="why-aside-pill">Therapie- & Krankenfahrten</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Über uns -->
+      <section id="about">
+        <div class="container about-grid">
+          <div class="about-photo" aria-label="MurtalTaxi Flotte (Symbolbild)">
+            <div class="about-tag">
+              <span class="about-tag-badge">MT</span>
+              <span>Lokales Familienunternehmen seit 2012</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">Über uns</div>
+            <h2>MurtalTaxi – regional verwurzelt, modern organisiert</h2>
+            <p>
+              MurtalTaxi wurde 2012 gegründet und hat sich in wenigen Jahren zum
+              größten Taxi-Unternehmen in der Region entwickelt. Unser Herz
+              schlägt für das Murtal – und für alle, die hier leben, arbeiten
+              oder zu Besuch sind.
+            </p>
+            <p>
+              Wir verstehen uns als Partner für den Alltag und besondere
+              Anlässe: vom schnellen Weg nach Hause über regelmäßige
+              Krankenfahrten bis hin zu groß angelegten Shuttle-Lösungen rund um
+              den Red Bull Ring.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact">
+                <strong>2012</strong>
+                Gründungsjahr – seitdem kontinuierlich gewachsen.
+              </div>
+              <div class="fact">
+                <strong>Murtal</strong>
+                Fokus auf Zeltweg, Judenburg, Knittelfeld & Umgebung.
+              </div>
+              <div class="fact">
+                <strong>Team</strong>
+                Eingespielte Fahrer:innen mit Ortskenntnis & Erfahrung.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials">
+        <div class="container">
+          <header class="section-header">
+            <div class="eyebrow">Kundenstimmen</div>
+            <h2>Was Fahrgäste über MurtalTaxi sagen</h2>
+            <p>
+              Viele unserer Fahrgäste begleiten wir seit Jahren – ob zur Arbeit,
+              zur Therapie oder zum Flughafen. Hier ein Auszug aus dem Feedback,
+              das wir erhalten.
+            </p>
+          </header>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p>
+                „Für unsere Geschäftsreisen zum Flughafen nutzen wir nur noch
+                MurtalTaxi. Pünktlich, zuverlässig und immer mit einem Lächeln.
+                So starten wir entspannt in jeden Termin.“
+              </p>
+              <div class="testimonial-name">Thomas K.</div>
+              <div class="testimonial-meta">Geschäftskunde aus Judenburg</div>
+            </article>
+
+            <article class="testimonial-card">
+              <p>
+                „Ich muss regelmäßig zur Therapie – mit MurtalTaxi komme ich
+                sicher hin und wieder zurück. Die Fahrer helfen mir beim Ein-
+                und Aussteigen und sind jederzeit geduldig.“
+              </p>
+              <div class="testimonial-name">Anna B.</div>
+              <div class="testimonial-meta">Stammkundin aus Zeltweg</div>
+            </article>
+
+            <article class="testimonial-card">
+              <p>
+                „Bei Veranstaltungen im Murtal ist es Gold wert, einen Partner
+                zu haben, der Shuttles zuverlässig organisiert. Unsere Gäste
+                sind jedes Mal begeistert – wir empfehlen MurtalTaxi gerne
+                weiter.“
+              </p>
+              <div class="testimonial-name">Hotel & Event-Partner</div>
+              <div class="testimonial-meta">Kooperationspartner im Murtal</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section id="contact">
+        <div class="container contact-grid">
+          <div class="contact-box">
+            <div class="eyebrow">Kontakt</div>
+            <h2>Jetzt Taxi bestellen oder Fahrt anfragen</h2>
+            <p>
+              Am schnellsten erreichen Sie uns telefonisch. Für Vorbestellungen
+              können Sie uns auch gerne eine Nachricht senden – wir melden uns
+              zeitnah zurück.
+            </p>
+
+            <div class="contact-row">
+              <label>Telefon</label>
+              <strong><a href="tel:+436601018101">+43 660 1018101</a></strong>
+              <div style="font-size: 0.8rem; color: var(--clr-text-soft)">
+                24 Stunden, 7 Tage die Woche erreichbar
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <label>E-Mail</label>
+              <!-- TODO: echte E-Mail einsetzen -->
+              <strong
+                ><a href="mailto:office@murtal-taxi.at"
+                  >office@murtal-taxi.at</a
+                ></strong
+              >
+            </div>
+
+            <div class="contact-row">
+              <label>Standort</label>
+              <strong
+                >Region Murtal (Zeltweg · Judenburg · Knittelfeld ·
+                Spielberg)</strong
+              >
+            </div>
+
+            <div class="contact-highlights">
+              <div class="contact-pill">Taxi & Kurzstrecken</div>
+              <div class="contact-pill">Flughafentransfer</div>
+              <div class="contact-pill">Krankenfahrten</div>
+              <div class="contact-pill">Shuttle & Events</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 0.6rem">Fahrt vorbestellen</h3>
+            <p style="margin-bottom: 1rem">
+              Nutzen Sie dieses Formular für planbare Fahrten (z.B. Flughafen,
+              Arzttermin, Event). Für kurzfristige Fahrten bitten wir um einen
+              Anruf.
+            </p>
+
+            <form action="#" method="post">
+              <div class="form-field">
+                <label for="name">Ihr Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Max Mustermann"
+                />
+              </div>
+              <div class="form-field">
+                <label for="phone">Telefonnummer</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+43 ..."
+                />
+              </div>
+              <div class="form-field">
+                <label for="date">Datum & Uhrzeit</label>
+                <input
+                  id="date"
+                  name="date"
+                  type="text"
+                  placeholder="z.B. 14.12. · 08:30 Uhr"
+                />
+              </div>
+              <div class="form-field">
+                <label for="route">Abholadresse & Ziel</label>
+                <textarea
+                  id="route"
+                  name="route"
+                  placeholder="z.B. Abholung: Zeltweg, Adresse ...&#10;Ziel: Flughafen Graz"
+                ></textarea>
+              </div>
+              <div class="form-field">
+                <label for="notes">Bemerkungen (optional)</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  placeholder="z.B. Anzahl der Personen, Gepäck, besondere Wünsche"
+                ></textarea>
+              </div>
+              <div class="form-note">
+                Hinweis: Dieses Formular dient als Anfrage. Eine Bestätigung
+                Ihrer Fahrt erhalten Sie telefonisch oder per E-Mail.
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                style="margin-top: 0.4rem"
+              >
+                Anfrage senden
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          © <span id="year"></span> MurtalTaxi – Taxi & Flughafentransfer im
+          Murtal. Alle Rechte vorbehalten.
+        </div>
+        <div class="footer-links">
+          <a href="#top">Nach oben</a>
+          <a href="#services">Leistungen</a>
+          <a href="#contact">Kontakt</a>
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+        </div>
+        <div class="footer-social">
+          <span>Folgen Sie uns:</span>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">□</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Kleines Detail: aktuelles Jahr im Footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
